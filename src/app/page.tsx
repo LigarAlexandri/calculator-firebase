@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducer } from "react";
+import { useTheme } from "@/contexts/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -150,6 +151,7 @@ export default function Home() {
     reducer,
     {}
   );
+  const { toggleTheme } = useTheme();
 
   const buttonBaseClass = "text-2xl h-16 rounded-xl transition-transform duration-100 ease-in-out active:scale-95 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:ring-2 shadow-md";
   const specialButtonClass = "bg-secondary text-secondary-foreground hover:bg-secondary/80";
@@ -158,6 +160,11 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center selection:bg-accent selection:text-accent-foreground">
+      <div className="absolute top-4 right-4">
+        <Button onClick={toggleTheme} className="transition-transform duration-100 ease-in-out active:scale-95 focus-visible:ring-offset-2 focus-visible:ring-ring focus-visible:ring-2 shadow-md">
+          Toggle Theme
+        </Button>
+      </div>
       <Card className="w-full max-w-xs mx-auto shadow-2xl rounded-3xl border-2 overflow-hidden bg-card">
         <div className="p-4 space-y-4">
           <div className="bg-card-foreground text-background rounded-lg p-4 text-right h-28 flex flex-col justify-end">

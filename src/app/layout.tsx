@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
@@ -20,8 +21,10 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased h-full">
-        {children}
-        <Toaster />
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
